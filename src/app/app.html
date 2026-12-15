@@ -1,4 +1,44 @@
-﻿<main class="container py-4">
-  <h1 class="text-primary">{{ titulo() }}</h1>
-  <p class="lead">Proyecto limpio y con Bootstrap 5 listo.</p>
+﻿<header class="bg-primary text-white">
+  <div class="container py-3">
+    <h1 class="h2 mb-1">{{ titulo() }}</h1>
+    <p class="mb-0">Calcula la edad de tu perro en años humanos</p>
+  </div>
+</header>
+
+<main id="contenido" class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <section class="card shadow-sm" aria-labelledby="titulo-calculo">
+        <div class="card-body">
+          <h2 id="titulo-calculo" class="h4 card-title">Calcular</h2>
+
+          <form>
+            <div class="mb-3">
+              <label for="edad" class="form-label">Edad del perro (años)</label>
+              <input
+                id="edad"
+                name="edad"
+                type="number"
+                class="form-control"
+                inputmode="numeric"
+                min="1"
+                max="30"
+                step="1"
+                autocomplete="off"
+                aria-describedby="edad-ayuda"
+              />
+              <div id="edad-ayuda" class="form-text">Un número entero entre 1 y 30.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+          </form>
+
+          <p class="mt-4 mb-0">Tu perro tiene <output>--</output> años humanos.</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
+
+<footer class="container py-3 small text-body-secondary">
+  DIW 0615 · 2.º DAW · App didáctica
+</footer>
