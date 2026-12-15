@@ -12,7 +12,7 @@
         <div class="card-body">
           <h2 id="titulo-calculo" class="h4 card-title">Calcular</h2>
 
-          <form>
+          <form (submit)="calcular($event)">
             <div class="mb-3">
               <label for="edad" class="form-label">Edad del perro (años)</label>
               <input
@@ -26,13 +26,20 @@
                 step="1"
                 autocomplete="off"
                 aria-describedby="edad-ayuda"
+                [value]="edadTexto()"
+                (input)="edadTexto.set(campoEdad.value)"
+                #campoEdad
               />
               <div id="edad-ayuda" class="form-text">Un número entero entre 1 y 30.</div>
             </div>
             <button type="submit" class="btn btn-primary">Calcular</button>
           </form>
 
-          <p class="mt-4 mb-0">Tu perro tiene <output>--</output> años humanos.</p>
+          @if (edadHumana() !== null) {
+            <p class="mt-4 mb-0">
+              Tu perro tiene <output for="edad" class="fw-bold">{{ edadHumana() }}</output> años humanos.
+            </p>
+          }
         </div>
       </section>
     </div>
