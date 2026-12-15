@@ -1,0 +1,28 @@
+<form (submit)="enviar($event)" novalidate>
+  <div class="mb-3">
+    <label for="edad" class="form-label">Edad del perro (años)</label>
+    <input
+      id="edad"
+      name="edad"
+      type="number"
+      class="form-control"
+      inputmode="numeric"
+      [min]="minimo"
+      [max]="maximo"
+      step="1"
+      autocomplete="off"
+      required
+      [class.is-invalid]="mostrarError()"
+      [attr.aria-invalid]="mostrarError()"
+      [attr.aria-describedby]="mostrarError() ? 'edad-ayuda edad-error' : 'edad-ayuda'"
+      [value]="edadTexto()"
+      (input)="edadTexto.set(campoEdad.value)"
+      #campoEdad
+    />
+    <div id="edad-ayuda" class="form-text">Un número entero entre {{ minimo }} y {{ maximo }}.</div>
+    @if (mostrarError()) {
+      <div id="edad-error" class="invalid-feedback d-block">{{ error() }}</div>
+    }
+  </div>
+  <button type="submit" class="btn btn-primary">Calcular</button>
+</form>

@@ -1,0 +1,9 @@
+<!-- La región viva existe siempre; lo que cambia es su contenido -->
+<div aria-live="polite">
+  @if (calculo(); as c) {
+    <p class="mb-0">
+      Un perro de {{ c.edadPerro }} {{ c.edadPerro === 1 ? 'año' : 'años' }} tiene
+      <output for="edad" class="fw-bold">{{ c.edadHumana }}</output> años humanos.
+    </p>
+  }
+</div>
