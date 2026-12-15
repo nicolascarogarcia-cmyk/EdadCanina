@@ -12,7 +12,7 @@
         <div class="card-body">
           <h2 id="titulo-calculo" class="h4 card-title">Calcular</h2>
 
-          <form (submit)="calcular($event)">
+          <form (submit)="calcular($event)" novalidate>
             <div class="mb-3">
               <label for="edad" class="form-label">Edad del perro (años)</label>
               <input
@@ -25,21 +25,30 @@
                 max="30"
                 step="1"
                 autocomplete="off"
-                aria-describedby="edad-ayuda"
+                required
+                [class.is-invalid]="mostrarError()"
+                [attr.aria-invalid]="mostrarError()"
+                [attr.aria-describedby]="mostrarError() ? 'edad-ayuda edad-error' : 'edad-ayuda'"
                 [value]="edadTexto()"
                 (input)="edadTexto.set(campoEdad.value)"
                 #campoEdad
               />
               <div id="edad-ayuda" class="form-text">Un número entero entre 1 y 30.</div>
+              @if (mostrarError()) {
+                <div id="edad-error" class="invalid-feedback d-block">{{ error() }}</div>
+              }
             </div>
             <button type="submit" class="btn btn-primary">Calcular</button>
           </form>
 
-          @if (edadHumana() !== null) {
-            <p class="mt-4 mb-0">
-              Tu perro tiene <output for="edad" class="fw-bold">{{ edadHumana() }}</output> años humanos.
-            </p>
-          }
+          <!-- La región viva existe siempre; lo que cambia es su contenido -->
+          <div class="mt-4" aria-live="polite">
+            @if (edadHumana() !== null) {
+              <p class="mb-0">
+                Tu perro tiene <output for="edad" class="fw-bold">{{ edadHumana() }}</output> años humanos.
+              </p>
+            }
+          </div>
         </div>
       </section>
     </div>
